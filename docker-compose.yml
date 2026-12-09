@@ -36,7 +36,7 @@ services:
     depends_on:
       - backend
     environment:
-      SITE_ADDRESS: ${SITE_ADDRESS:-}
+      SITE_ADDRESS: "${SITE_ADDRESS:-:80}"
     ports:
       - "80:80"
       - "443:443"
