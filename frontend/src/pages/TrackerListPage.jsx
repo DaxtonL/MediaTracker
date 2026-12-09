@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api } from '../api.js'
+import Loading from '../components/Loading.jsx'
 import { MEDIA_TYPES } from '../media.js'
 
 function TrackerListPage() {
@@ -49,7 +50,7 @@ function TrackerListPage() {
         <h2 className="section-title">Your trackers</h2>
 
         {loadError && <p className="banner banner--error">Couldn’t load trackers: {loadError}</p>}
-        {!trackers && !loadError && <div className="spinner" />}
+        {!trackers && !loadError && <Loading />}
 
         {trackers && (
           <div className="tracker-grid">

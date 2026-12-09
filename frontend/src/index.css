@@ -891,3 +891,20 @@ a.tracker-card:hover {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- Public demo ---------- */
+.demo-banner {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--accent-soft);
+  color: var(--text-h);
+}
+.demo-banner a {
+  color: var(--accent);
+}
+.loading-note {
+  text-align: center;
+  color: var(--muted);
+}

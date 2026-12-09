@@ -1,0 +1,177 @@
+{
+  "name": "My Media",
+  "mediaList": [
+    {
+      "name": "Spirited Away",
+      "type": "MOVIE",
+      "length": "125",
+      "status": "FINISHED",
+      "priority": "-1",
+      "rating": "10",
+      "log": [
+        {
+          "year": "2026",
+          "month": "SEPTEMBER",
+          "day": "12",
+          "viewProgress": "125"
+        }
+      ]
+    },
+    {
+      "name": "Frieren: Beyond Journey's End",
+      "type": "SHOW",
+      "length": "28",
+      "status": "VIEWING",
+      "priority": "1",
+      "rating": "9",
+      "log": [
+        {
+          "year": "2026",
+          "month": "NOVEMBER",
+          "day": "1",
+          "viewProgress": "4"
+        },
+        {
+          "year": "2026",
+          "month": "NOVEMBER",
+          "day": "8",
+          "viewProgress": "5"
+        },
+        {
+          "year": "2026",
+          "month": "NOVEMBER",
+          "day": "15",
+          "viewProgress": "3"
+        }
+      ]
+    },
+    {
+      "name": "Hollow Knight",
+      "type": "GAME",
+      "length": "40",
+      "status": "VIEWING",
+      "priority": "2",
+      "rating": "-1",
+      "log": [
+        {
+          "year": "2026",
+          "month": "OCTOBER",
+          "day": "18",
+          "viewProgress": "6"
+        },
+        {
+          "year": "2026",
+          "month": "NOVEMBER",
+          "day": "2",
+          "viewProgress": "9"
+        },
+        {
+          "year": "2026",
+          "month": "NOVEMBER",
+          "day": "21",
+          "viewProgress": "4"
+        }
+      ]
+    },
+    {
+      "name": "The Hobbit",
+      "type": "BOOK",
+      "length": "310",
+      "status": "FINISHED",
+      "priority": "-1",
+      "rating": "8",
+      "log": [
+        {
+          "year": "2026",
+          "month": "AUGUST",
+          "day": "3",
+          "viewProgress": "120"
+        },
+        {
+          "year": "2026",
+          "month": "AUGUST",
+          "day": "10",
+          "viewProgress": "190"
+        }
+      ]
+    },
+    {
+      "name": "Fullmetal Alchemist",
+      "type": "MANGA",
+      "length": "108",
+      "status": "HOLD",
+      "priority": "4",
+      "rating": "8",
+      "log": [
+        {
+          "year": "2026",
+          "month": "JULY",
+          "day": "5",
+          "viewProgress": "20"
+        },
+        {
+          "year": "2026",
+          "month": "JULY",
+          "day": "19",
+          "viewProgress": "22"
+        }
+      ]
+    },
+    {
+      "name": "Dune: Part Two",
+      "type": "MOVIE",
+      "length": "166",
+      "status": "WAITLIST",
+      "priority": "1",
+      "rating": "-1",
+      "log": []
+    },
+    {
+      "name": "Severance",
+      "type": "SHOW",
+      "length": "19",
+      "status": "WAITLIST",
+      "priority": "2",
+      "rating": "-1",
+      "log": []
+    },
+    {
+      "name": "Stardew Valley",
+      "type": "GAME",
+      "length": "-1",
+      "status": "VIEWING",
+      "priority": "5",
+      "rating": "9",
+      "log": [
+        {
+          "year": "2026",
+          "month": "JUNE",
+          "day": "14",
+          "viewProgress": "12"
+        },
+        {
+          "year": "2026",
+          "month": "SEPTEMBER",
+          "day": "27",
+          "viewProgress": "8"
+        }
+      ]
+    },
+    {
+      "name": "Moby-Dick",
+      "type": "BOOK",
+      "length": "635",
+      "status": "DROPPED",
+      "priority": "-1",
+      "rating": "4",
+      "log": [
+        {
+          "year": "2026",
+          "month": "MAY",
+          "day": "2",
+          "viewProgress": "85"
+        }
+      ]
+    }
+  ]
+}

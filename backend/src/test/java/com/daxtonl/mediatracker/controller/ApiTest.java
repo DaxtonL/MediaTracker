@@ -66,6 +66,16 @@ class ApiTest {
         mvc.perform(get("/api/trackers/abc")).andExpect(status().isBadRequest());
     }
 
+    @Test
+    void overlongNamesReturn400() throws Exception {
+        String name = "x".repeat(256);
+        postJson("/api/trackers", "{ \"name\": \"" + name + "\" }").andExpect(status().isBadRequest());
+        postJson("/api/trackers/" + trackerId + "/media",
+                "{ \"name\": \"" + name + "\", \"type\": \"GAME\" }").andExpect(status().isBadRequest());
+        mvc.perform(patch("/api/media/" + mediaId).contentType(MediaType.APPLICATION_JSON)
+                .content("{ \"name\": \"" + name + "\" }")).andExpect(status().isBadRequest());
+    }
+
     // ---------- Adding and deleting media ----------
 
     @Test

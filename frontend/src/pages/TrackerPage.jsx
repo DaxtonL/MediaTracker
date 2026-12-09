@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { api } from '../api.js'
 import { MEDIA_TYPES, STATUSES, statusLabel, todayIso, typeInfo } from '../media.js'
 import { ProgressBar, Rating, StatusBadge, TypeIcon } from '../components/MediaBits.jsx'
+import Loading from '../components/Loading.jsx'
 import MediaFormModal from '../components/MediaFormModal.jsx'
 import MediaDetailModal from '../components/MediaDetailModal.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
@@ -86,7 +87,7 @@ function TrackerPage() {
   if (!tracker) {
     return (
       <main className="page">
-        <div className="spinner" />
+        <Loading />
       </main>
     )
   }

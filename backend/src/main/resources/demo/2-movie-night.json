@@ -1,0 +1,87 @@
+{
+  "name": "Movie Night",
+  "mediaList": [
+    {
+      "name": "Knives Out",
+      "type": "MOVIE",
+      "length": "130",
+      "status": "FINISHED",
+      "priority": "-1",
+      "rating": "8",
+      "log": [
+        {
+          "year": "2026",
+          "month": "OCTOBER",
+          "day": "3",
+          "viewProgress": "130"
+        }
+      ]
+    },
+    {
+      "name": "Everything Everywhere All at Once",
+      "type": "MOVIE",
+      "length": "139",
+      "status": "FINISHED",
+      "priority": "-1",
+      "rating": "9",
+      "log": [
+        {
+          "year": "2026",
+          "month": "OCTOBER",
+          "day": "17",
+          "viewProgress": "139"
+        }
+      ]
+    },
+    {
+      "name": "Parasite",
+      "type": "MOVIE",
+      "length": "132",
+      "status": "WAITLIST",
+      "priority": "1",
+      "rating": "-1",
+      "log": []
+    },
+    {
+      "name": "The Grand Budapest Hotel",
+      "type": "MOVIE",
+      "length": "99",
+      "status": "WAITLIST",
+      "priority": "2",
+      "rating": "-1",
+      "log": []
+    },
+    {
+      "name": "Over the Garden Wall",
+      "type": "SHOW",
+      "length": "10",
+      "status": "VIEWING",
+      "priority": "3",
+      "rating": "-1",
+      "log": [
+        {
+          "year": "2026",
+          "month": "OCTOBER",
+          "day": "30",
+          "viewProgress": "5"
+        }
+      ]
+    },
+    {
+      "name": "It Takes Two",
+      "type": "GAME",
+      "length": "14",
+      "status": "HOLD",
+      "priority": "4",
+      "rating": "7",
+      "log": [
+        {
+          "year": "2026",
+          "month": "SEPTEMBER",
+          "day": "5",
+          "viewProgress": "4"
+        }
+      ]
+    }
+  ]
+}

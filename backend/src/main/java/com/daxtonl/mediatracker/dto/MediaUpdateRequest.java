@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 // Every field is optional: null means "don't change this field"
 public record MediaUpdateRequest(
-        @Size(min = 1) String name,
+        @Size(min = 1, max = 255) String name,
         MediaType type,
         Status status,
         @Positive Integer length,
