@@ -4,6 +4,7 @@ import com.daxtonl.mediatracker.dto.TrackerRequest;
 import com.daxtonl.mediatracker.dto.TrackerResponse;
 import com.daxtonl.mediatracker.model.Tracker;
 import com.daxtonl.mediatracker.repository.TrackerRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,7 +33,7 @@ public class TrackerService {
 
     @Transactional(readOnly = true)
     public List<TrackerResponse> findAll() {
-        return trackerRepository.findAll().stream()
+        return trackerRepository.findAll(Sort.by("id")).stream()
                 .map(TrackerResponse::from)
                 .toList();
     }

@@ -1,0 +1,45 @@
+# Free public demo on Render: New > Blueprint, then pick this repo. See "Live demo" in README.md.
+# The database is hosted separately on Neon.
+#
+# If Render gives a service a different address than the ones below (names must be unique),
+# update DEMO_ALLOWED_ORIGINS and VITE_API_URL to match.
+services:
+  - type: web
+    name: daxtonl-mediatracker-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/trackers
+    envVars:
+      # WARNING: the demo profile deletes all data in DB_URL whenever it starts.
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      # The free plan has 512 MB of memory.
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:+UseSerialGC -XX:MaxRAMPercentage=50 -XX:TieredStopAtLevel=1
+      - key: DEMO_ALLOWED_ORIGINS
+        value: https://daxtonl-mediatracker.onrender.com
+      # Render asks for these when you create the Blueprint.
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: daxtonl-mediatracker
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_DEMO
+        value: "true"
+      - key: VITE_API_URL
+        value: https://daxtonl-mediatracker-api.onrender.com
+    routes:
+      # Single-page app: let React Router handle paths like /trackers/1.
+      - type: rewrite
+        source: /*
+        destination: /index.html

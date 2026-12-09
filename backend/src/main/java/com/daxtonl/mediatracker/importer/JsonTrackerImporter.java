@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
+import java.io.InputStream;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.Month;
@@ -39,12 +40,22 @@ public class JsonTrackerImporter {
     // One transaction per file: if anything in the file is bad, none of it is saved.
     @Transactional
     public Result importFile(Path file) {
-        LegacyTrackerJson json = objectMapper.readValue(file.toFile(), LegacyTrackerJson.class);
+        return importTracker(objectMapper.readValue(file.toFile(), LegacyTrackerJson.class),
+                file.getFileName().toString());
+    }
+
+    // For files packaged inside the jar, which have no Path. `source` is only used in log messages.
+    @Transactional
+    public Result importStream(InputStream in, String source) {
+        return importTracker(objectMapper.readValue(in, LegacyTrackerJson.class), source);
+    }
+
+    private Result importTracker(LegacyTrackerJson json, String source) {
         String trackerName = required(json.name(), "tracker name").trim();
 
         // Tracker names are unique. Skipping means re-running the import is safe.
         if (trackerRepository.existsByName(trackerName)) {
-            log.info("Skipping {}: tracker '{}' already exists", file.getFileName(), trackerName);
+            log.info("Skipping {}: tracker '{}' already exists", source, trackerName);
             return Result.SKIPPED_EXISTS;
         }
 
@@ -53,7 +64,7 @@ public class JsonTrackerImporter {
         for (LegacyMediaJson m : orEmpty(json.mediaList())) {
             String name = required(m.name(), "media name").trim();
             if (!seenNames.add(name)) {
-                log.warn("Skipping duplicate media '{}' in {}", name, file.getFileName());
+                log.warn("Skipping duplicate media '{}' in {}", name, source);
                 continue;
             }
             tracker.addMedia(toMedia(name, m));
@@ -61,7 +72,7 @@ public class JsonTrackerImporter {
 
         trackerRepository.save(tracker);   // cascades to media and logs
         log.info("Imported tracker '{}' with {} media from {}",
-                trackerName, tracker.getMediaList().size(), file.getFileName());
+                trackerName, tracker.getMediaList().size(), source);
         return Result.IMPORTED;
     }
 

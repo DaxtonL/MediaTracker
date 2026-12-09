@@ -34,9 +34,12 @@ MediaTracker/
 │   │   ├── repository/          Spring Data repositories
 │   │   ├── model/               JPA entities (Tracker, Media, ViewLog) and enums
 │   │   ├── dto/                 Request/response records with validation
-│   │   └── importer/            One-time import of old Swing app JSON files
+│   │   ├── importer/            One-time import of old Swing app JSON files
+│   │   └── demo/                Example data reset for the public demo
 │   ├── src/main/resources/
 │   │   ├── application.properties
+│   │   ├── application-demo.properties
+│   │   ├── demo/                Example trackers for the public demo
 │   │   └── db/migration/        Flyway SQL migrations
 │   ├── api.http                 Example requests for every endpoint
 │   ├── docker-compose.yml       Local PostgreSQL only (for development)
@@ -48,6 +51,7 @@ MediaTracker/
 │   └── Dockerfile
 ├── data/                        Your old Swing app JSON files (git-ignored)
 ├── docker-compose.yml           Full stack for deployment
+├── render.yaml                  Free public demo on Render
 └── .env.example                 Deployment settings template
 ```
 
@@ -141,7 +145,28 @@ Hibernate checks the schema but never changes it. To change an entity:
 
 Adding a value to `MediaType` or `Status` also needs a migration, because the `media` table has check constraints listing the allowed values.
 
-## Deploying
+## Live demo
+
+<!-- TODO: add the live link here once it is deployed -->
+
+The public demo runs on free hosting: the frontend and backend on [Render](https://render.com) and the database on [Neon](https://neon.com). Render builds everything from this repo, so Docker isn't needed locally.
+
+Everyone shares the same example trackers. The data resets every time the backend starts, and at 3:00 AM Mountain Time if it is running. The free backend sleeps after 15 idle minutes, so the first visit after that takes a minute or two to load.
+
+> **Warning:** the `demo` profile deletes everything in its database. It has no default database settings, so it won't start unless `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` are set. Never point it at a database you want to keep.
+
+To set it up:
+
+1. Create a Neon project and open its connection details. Turn connection pooling **off** to get the direct address.
+2. In Render, choose **New > Blueprint** and select this repo. Enter the Neon details when asked:
+   - `DB_URL`: `jdbc:postgresql://<host>/<database>?sslmode=require` (no username or password in it)
+   - `DB_USERNAME` and `DB_PASSWORD`
+3. Check the addresses Render assigned. If they differ from the ones in `render.yaml`, update `DEMO_ALLOWED_ORIGINS` (the frontend's address) and `VITE_API_URL` (the backend's address), then push.
+4. Share the frontend's address, not the API's.
+
+The example data is in `backend/src/main/resources/demo/`.
+
+## Deploying with Docker Compose
 
 The root `docker-compose.yml` runs three containers:
 
